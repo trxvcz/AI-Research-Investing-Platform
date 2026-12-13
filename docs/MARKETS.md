@@ -71,6 +71,53 @@ Wszystkie wskaźniki są przyczynowe, czyli liczone z danych do danego dnia. Bra
 - Ocena nie była walidowana poza próbą (walk-forward/OOS) ani skalibrowana. Wyniki historyczne pokazane w panelu mają charakter ilustracyjny.
 - Okno dopuszczenia źródeł wygasa 2027-01-12 i wymaga ręcznego odnowienia.
 
+## Plan rozwoju — rozszerzone dane rynkowe
+
+**Status: plan, nic z tej sekcji nie jest wdrożone.** Zadania są w [TASKS](../TASKS.md). Warunki źródeł opisano na podstawie wiedzy ogólnej z 2026-12-13 i nie zostały jeszcze sprawdzone. Przed pierwszym pobraniem każde źródło przechodzi przegląd regulaminu, hasha warunków, limitu i polityki danych, tak jak przy [dopuszczeniu obecnych źródeł](sources/MARKET_DATA_ADMISSION.md).
+
+### Etap 1: z danych już pobieranych
+
+| Informacja | Cel | Dane wejściowe |
+|---|---|---|
+| Beta, korelacja z benchmarkiem | Oddziela ryzyko rynkowe od specyficznego | Ceny aktywa i benchmarku |
+| VaR/CVaR 95%, Sharpe, Sortino, czas wyjścia z drawdownu | Ryzyko w zrozumiałych liczbach | Szereg zwrotów |
+| Średni obrót, trend wolumenu, OBV | Potwierdzenie ruchu, ostrzeżenie o płynności | Wolumen z migawek |
+| P/E, P/S, EV/EBITDA, FCF yield, percentyl historyczny | Czy wyniki są już w cenie | Cena × akcje z SEC, raporty z archiwum (`available_at`) |
+| Sezonowość miesięczna, korelacje listy | Kontekst i dywersyfikacja | Historia cen, zapisane migawki |
+| Dywidendy i splity | Zdarzenia na wykresie, stopa dywidendy | Yahoo `events=div,split` |
+
+### Etap 2: nowe darmowe źródła (wymagają dopuszczenia)
+
+| Informacja | Dotyczy | Kandydat na źródło | Uwagi |
+|---|---|---|---|
+| Daty wyników (historyczne) | Spółki z USA | SEC EDGAR 10-Q/10-K/8-K | Host już dopuszczony; przyszłe daty zwykle płatne |
+| Transakcje insiderów | Spółki z USA | SEC Form 4 | Klastry zakupów jako fakt, nie składowa v1 |
+| Inwestorzy instytucjonalni | Spółki z USA | SEC 13F | Kwartalnie, opóźnienie do 45 dni, widoczne w UI |
+| Short interest | Spółki z USA | FINRA | Dwa razy w miesiącu; regulamin do weryfikacji |
+| Reżim makro | Wszystkie | FRED (klucz API) | Krzywa 10Y–2Y, stopy, spready, VIX, dolar |
+| Makro PL i strefa euro | GPW, PLN, złoto | NBP, ECB Data Portal, GUS | NBP już dopuszczony |
+| Pozycjonowanie | Surowce, waluty, indeksy | CFTC Commitments of Traders | Tygodniowo, publiczne |
+| Funding rate, open interest | Krypto | Publiczne API Binance Futures | Osobny endpoint i dopuszczenie |
+
+Nowe dane trafiają do oceny dopiero w nowej wersji metodologii (`market-signal-v2`) po walidacji poza próbą. Do tego czasu są pokazywane jako fakty i kontekst.
+
+### Etap 3: opcjonalne lub płatne
+
+Konsensus analityków i rewizje prognoz, zmienność implikowana, przyszłe daty wyników, fundamenty i komunikaty GPW (ESPI/EBI), a także newsy ze streszczeniem LLM wymagają decyzji właściciela o licencji i budżecie. Zgodnie z zasadą najtańszej metody LLM włącza się tylko po bramce jakości.
+
+### Prezentacja
+
+1. **Wkład składowych:** poziome słupki od zera, plusy w prawo i minusy w lewo, z etykietą wartości.
+2. **Wycena vs historia:** wykres pociskowy, znacznik obecnej wartości na pasku zakresu 5 lat i podpis z percentylem.
+3. **Zdarzenia na wykresie ceny:** znaczniki wyników, dywidend, splitów i transakcji insiderów, rozróżnione ikoną i tekstem, nie samym kolorem.
+4. **Pasek reżimu makro** nad rankingiem: plakietki ze strzałką, słowem i datą danych.
+5. **Kafelki ryzyka:** beta, VaR, maks. spadek, płynność, każdy z jednym zdaniem interpretacji.
+6. **Heatmapa listy:** zwroty 1/3/12 mies. w rozbieżnej skali z szarym zerem oraz macierz korelacji, z widokiem tabeli.
+7. **Świeżość danych:** źródło i data przy każdej sekcji, bo makro, 13F i COT mają różne opóźnienia.
+8. **„Co zmieniłoby ocenę”:** deterministyczne progi, np. przecięcie SMA200 przy podanej cenie, bez porad.
+
+Wykresy stosują te same zasady co obecne: jedna oś, legenda z etykietami na końcach serii, kursor z klawiaturą, tabela danych, zwalidowana paleta.
+
 ## Weryfikacja — 2026-12-13
 
 - **Testy:** 1756 testów Python PASS z prawdziwym PostgreSQL (4 SKIP: 3 z braku lokalnych `pg_dump/psql` w PATH, 1 z braku symlinków na Windows). Panel: 114/114, Node: 9/9, build PASS. Ruff, format, mypy (strict), eksport schematów i kontrakt OpenAPI PASS.
