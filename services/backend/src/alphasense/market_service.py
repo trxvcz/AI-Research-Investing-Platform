@@ -5,6 +5,7 @@ call. Every network request passes FreeOnlyGateway (admission + durable quota). 
 automatic provider fallback; failures are reported with stable codes.
 """
 
+import logging
 import os
 import threading
 import time
@@ -99,6 +100,7 @@ def tiingo_token() -> str | None:
     return None
 
 
+logger = logging.getLogger(__name__)
 PROVIDER_CHOICE: dict[str, ProviderChoice] = {
     "yahoo-chart-public-v1": "yahoo",
     "tiingo-eod-v1": "tiingo",
@@ -551,7 +553,7 @@ class MarketService:
     def _safe_summary(self, row: Any) -> AssessmentSummary | None:
         try:
             return self._summary(row)
-        except (ValidationError, KeyError, TypeError, ValueError):
+        except (ValidationError, KeyError, TypeError, ValueError, AttributeError):
             return None  # a damaged row is hidden from lists, never a 500
 
     # ------------------------------------------------------------------ search
@@ -659,7 +661,9 @@ class MarketService:
             except SQLAlchemyError:
                 raise StoreUnavailable("Market storage unavailable") from None
             return self.watchlist()
-        if len(self.watchlist()) >= WATCHLIST_LIMIT:
+        current = self.watchlist()
+        already = query.strip().upper() in {item.display_symbol for item in current}
+        if len(current) >= WATCHLIST_LIMIT and not already:
             raise MarketError("WATCHLIST_FULL")  # checked before any quota is spent
         # Only symbols the source can actually serve are added; this also stores a first
         # assessment (reusing cached prices when fresh) so the overview is never empty.
@@ -708,6 +712,11 @@ class MarketService:
                 refreshed.append(item.display_symbol)
             except MarketError as error:
                 failed[item.display_symbol] = error.code
+            except StoreUnavailable:
+                failed[item.display_symbol] = "STORE_UNAVAILABLE"
+            except Exception as error:  # one bad item must not abort the whole refresh
+                failed[item.display_symbol] = "INTERNAL_ERROR"
+                logger.warning("market refresh failed: %s", type(error).__name__)
         return OverviewRefresh(refreshed=refreshed, failed=failed, items=self.watchlist())
 
     # ------------------------------------------------------------------ providers

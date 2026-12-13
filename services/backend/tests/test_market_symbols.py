@@ -84,3 +84,8 @@ def test_exact_symbols_of_other_providers_still_resolve() -> None:
     )
     with pytest.raises(SymbolUnresolved):
         resolve("two words", "yahoo", tiingo_enabled=False, exact=True)
+
+
+def test_exact_yahoo_symbol_with_ampersand() -> None:
+    asset = resolve("M&M.NS", "yahoo", tiingo_enabled=False, exact=True)
+    assert asset.provider_symbol == "M&M.NS"

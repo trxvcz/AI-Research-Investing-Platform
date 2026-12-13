@@ -29,7 +29,7 @@ Stance = Literal["pozytywna", "neutralna", "negatywna"]
 Confidence = Literal["wysoka", "średnia", "niska"]
 ComponentStatus = Literal["available", "missing", "not_applicable"]
 
-_SYMBOL = re.compile(r"[A-Za-z0-9^][A-Za-z0-9.\-=^/]{0,23}")
+_SYMBOL = re.compile(r"[A-Za-z0-9^][A-Za-z0-9.\-=^/&]{0,23}")
 
 
 def market_symbol(value: str) -> str:

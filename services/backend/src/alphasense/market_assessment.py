@@ -500,8 +500,12 @@ def assess(
 
     scored = {c.key: c.score for c in components if c.status != "not_applicable"}
     score, coverage, agreement = _combine(scored)
-    if len(a.price) < MIN_BARS or coverage < MIN_COVERAGE:
-        raise InsufficientHistory(f"{len(a.price)} bars, coverage {coverage:.2f}")
+    # Sufficiency is judged on the asset's own history: a benchmark outage or missing
+    # fundamentals must not be reported as "too short history".
+    own_scores = {k: v for k, v in scored.items() if k not in {"relative", "fundamentals"}}
+    own_coverage = _combine(own_scores)[1] if own_scores else 0.0
+    if len(a.price) < MIN_BARS or own_coverage < MIN_COVERAGE:
+        raise InsufficientHistory(f"{len(a.price)} bars, coverage {own_coverage:.2f}")
     stance = stance_for(score)
     if coverage < 0.5 or agreement is None or agreement < 0.55:
         confidence = "niska"

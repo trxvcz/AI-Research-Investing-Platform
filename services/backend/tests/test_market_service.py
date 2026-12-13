@@ -207,3 +207,27 @@ def test_watchlist_stores_exact_provider_symbol(database: Engine) -> None:
         ("GC=F", "GC=F", "yahoo")
     ]
     assert svc.refresh_watchlist().failed == {}
+
+
+@pytest.mark.postgres
+def test_refresh_survives_unexpected_error_and_full_list_allows_existing(
+    database: Engine, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from alphasense import market_service
+
+    monkeypatch.setattr(market_service, "WATCHLIST_LIMIT", 2)
+    fake = FakeProvider()
+    svc = service(database, fake)
+    svc.watch("AAPL", "auto", "add")
+    svc.watch("SPY", "auto", "add")
+    assert [i.display_symbol for i in svc.watch("SPY", "yahoo", "add", exact=True)] != []
+    original = svc.analyze
+
+    def flaky(query: str, *args: object, **kwargs: object) -> object:
+        if query == "AAPL":
+            raise RuntimeError("boom")
+        return original(query, *args, **kwargs)  # type: ignore[arg-type]
+
+    monkeypatch.setattr(svc, "analyze", flaky)
+    result = svc.refresh_watchlist()
+    assert result.failed == {"AAPL": "INTERNAL_ERROR"} and result.refreshed == ["SPY"]

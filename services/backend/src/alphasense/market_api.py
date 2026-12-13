@@ -3,6 +3,7 @@
 and are covered by the panel write boundary (same-origin JSON with the panel header)."""
 
 import html
+import re
 import uuid
 from typing import Annotated, Literal
 
@@ -171,7 +172,7 @@ def assessment_html(assessment_id: uuid.UUID, service: Service) -> HTMLResponse:
     return HTMLResponse(
         render_html(stored),
         headers={
-            "Content-Disposition": f'attachment; filename="analiza-{stored.assessment.asset.display_symbol}-{assessment_id}.html"',
+            "Content-Disposition": f'attachment; filename="analiza-{re.sub(r"[^A-Za-z0-9.=-]", "_", stored.assessment.asset.display_symbol)}-{assessment_id}.html"',
             "X-Content-Type-Options": "nosniff",
             "Cache-Control": "no-store",
             "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; img-src data:",

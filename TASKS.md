@@ -7,7 +7,7 @@
 - [x] P3-03a: deterministyczne wskaźniki przyczynowe (SMA/EMA/RSI/MACD/ATR/zmienność/drawdown) ze złotymi testami i testem braku look-ahead.
 - [x] P3-04a: reguła `market-signal-v1`: składowe z wagami, benchmark, opcjonalne fundamenty z archiwum SEC, jakościowa pewność, sprawdzenie w próbie 20 sesji, suma kontrolna.
 - [x] P5-03a: sekcja panelu „Analiza i rekomendacje rynkowe”: wyszukiwanie dowolnych aktywów, ranking listy obserwowanych, wykresy z kursorem/klawiaturą/tabelą, raport HTML/JSON. [Użycie](docs/MARKETS.md).
-Odbiór: 1754 Python PASS / 4 SKIP z PostgreSQL, panel 114/114, Node 9/9, build, ruff, mypy, schematy i OpenAPI PASS; niezależny QA z 13 uwagami, wszystkie HIGH/MEDIUM poprawione z testami. Szczegóły w [MARKETS](docs/MARKETS.md#weryfikacja--2026-12-13).
+Odbiór: 1756 Python PASS / 4 SKIP z PostgreSQL, panel 114/114, Node 9/9, build, ruff, mypy, schematy i OpenAPI PASS; niezależny QA z 13 uwagami, wszystkie HIGH/MEDIUM poprawione z testami. Szczegóły w [MARKETS](docs/MARKETS.md#weryfikacja--2026-12-13).
 - [ ] P3-04b: walidacja reguły walk-forward/OOS na szerszym uniwersum, koszty, korekta wielokrotnych testów; do tego czasu wyniki historyczne są ilustracyjne.
 - [ ] P2-02c: odnowienie przeglądu źródeł przed 2027-01-12; potwierdzenie warunków Tiingo na koncie właściciela; rozważenie licencjonowanego źródła zamiast Yahoo.
 - [ ] Fundamenty dla GPW/ETF/surowców (obecnie jawnie „nie dotyczy”), wycena (P/E, DCF) i dane intraday.

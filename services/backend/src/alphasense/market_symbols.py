@@ -110,7 +110,7 @@ FIAT = frozenset(
     {"USD", "EUR", "PLN", "GBP", "CHF", "JPY", "CZK", "SEK", "NOK", "DKK", "HUF", "CAD", "AUD"}
 )
 NBP_TABLE_A = FIAT - {"PLN"}
-_TICKER = re.compile(r"[A-Z0-9^][A-Z0-9.\-=^]{0,19}")
+_TICKER = re.compile(r"[A-Z0-9^][A-Z0-9.\-=^&]{0,19}")
 _US_TICKER = re.compile(r"[A-Z]{1,5}(?:-[A-Z])?")
 
 
