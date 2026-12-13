@@ -14,6 +14,22 @@ type WatchItem = Model['WatchItem'];
 type Candidate = Model['SearchCandidate'];
 type Provider = 'auto' | 'yahoo' | 'tiingo' | 'binance' | 'nbp';
 
+const QUICK = ['AAPL', 'PKN.WA', 'złoto', 'BTC', 'EURPLN', 'SPY'];
+function Summary({items}: {items?: WatchItem[]}) {
+  if (!items?.length) return null;
+  const count = (st: string) => items.filter(i => i.latest?.stance === st).length;
+  const best = items.find(i => i.latest);
+  const tiles: [string, string | number, string, string][] = [
+    ['Obserwowane', items.length, 'aktywów na liście', ''],
+    ['Pozytywne', count('pozytywna'), 'ocena ≥ +25', 'tile-good'],
+    ['Neutralne', count('neutralna'), 'od −25 do +25', ''],
+    ['Negatywne', count('negatywna'), 'ocena ≤ −25', 'tile-bad'],
+  ];
+  return <div className="summary" role="group" aria-label="Podsumowanie listy obserwowanych">
+    {tiles.map(([label, value, note, tone]) => <div key={label} className={'tile ' + tone}><small>{label}</small><strong>{value}</strong><span>{note}</span></div>)}
+    {best?.latest && <div className="tile"><small>Najwyżej w rankingu</small><strong>{best.display_symbol}</strong><span>{formatScore(best.latest.score)} · {best.latest.stance}</span></div>}
+  </div>;
+}
 const providerOf = (stored: Stored): Provider => (({'yahoo-chart-public-v1': 'yahoo', 'tiingo-eod-v1': 'tiingo', 'binance-market-data-v1': 'binance', 'nbp-api-v1': 'nbp'} as Record<string, Provider>)[stored.assessment.asset.provider_id] ?? 'auto');
 const NOT_FOUND = new Set(['MARKET_HTTP_404', 'MARKET_SYMBOL_NOT_FOUND', 'MARKET_NO_DATA', 'MARKET_HTTP_400']);
 const HEADERS = {'Content-Type': 'application/json', 'X-AlphaSense-Panel': '1'};
@@ -64,7 +80,7 @@ export function Markets() {
   const analyze = (text: string, choice: Provider = provider, refresh = false, exact = false) => run('Analizuję ' + text + '…', async () => {
     try {
       const result = await post<Stored>('/v1/panel/market-analyses', {query: text, provider: choice, refresh, exact}, 'Analiza nie powiodła się.');
-      setCurrent(result); setCandidates(undefined); void loadWatch();
+      setCurrent(result); setCandidates(undefined); void loadWatch(); window.scrollTo({top: 0});
     } catch (e) {
       const code = (e as Error & {code?: string}).code ?? '';
       if (!exact && (code === 'SYMBOL_NEEDS_SEARCH' || NOT_FOUND.has(code))) {
@@ -91,39 +107,51 @@ export function Markets() {
     const failed = Object.entries(result.failed);
     setRefreshNote('Odświeżono ' + result.refreshed.length + (failed.length ? '; błędy: ' + failed.map(([s, c]) => s + ' (' + c + ')').join(', ') : '') + '.');
   });
-  const openStored = (id: string) => run('Wczytuję analizę…', async () => setCurrent(await get<Stored>('/v1/markets/assessments/' + encodeURIComponent(id), 'Nie znaleziono analizy.')));
+  const openStored = (id: string) => run('Wczytuję analizę…', async () => { window.scrollTo({top: 0}); setCurrent(await get<Stored>('/v1/markets/assessments/' + encodeURIComponent(id), 'Nie znaleziono analizy.')); });
 
   const onWatch = current ? watch?.some(w => w.display_symbol === current.assessment.asset.display_symbol) : false;
   return <section className="markets" aria-labelledby="markets-title">
-    <p className="eyebrow">RYNKI · DOWOLNE AKTYWA</p>
-    <h1 id="markets-title">Analiza i rekomendacje rynkowe</h1>
-    <p className="intro">Wpisz symbol (AAPL, PKN.WA, BTC, EURPLN, GC=F) lub nazwę (złoto, ropa, Orlen). Ocena jest deterministyczna (reguła market-signal-v1): trend, momentum, MACD, RSI, siła względna, zmienność i — dla spółek z USA — zapisane fundamenty SEC.</p>
-    <form className="market-form" onSubmit={e => { e.preventDefault(); const text = normalizeQuery(query); if (text) void analyze(text); }}>
-      <label htmlFor="market-query">Aktywo</label>
+    <div className="page-head">
+      <p className="eyebrow">RYNKI · DOWOLNE AKTYWA</p>
+      <h1 id="markets-title">Analiza i rekomendacje rynkowe</h1>
+      <p className="intro">Wpisz symbol lub nazwę aktywa. Ocena jest deterministyczna (reguła market-signal-v1): trend, momentum, MACD, RSI, siła względna, zmienność, a dla spółek z USA także fundamenty SEC.</p>
+    </div>
+    <form className="search-card" role="search" onSubmit={e => { e.preventDefault(); const text = normalizeQuery(query); if (text) void analyze(text); }}>
+      <label htmlFor="market-query">Jakie aktywo przeanalizować?</label>
       <div className="market-row">
-        <input id="market-query" maxLength={60} value={query} onChange={e => setQuery(e.target.value)} placeholder="np. AAPL, złoto, bitcoin, PKN.WA" autoComplete="off"/>
-        <select aria-label="Źródło danych" value={provider} onChange={e => setProvider(e.target.value as Provider)}>
-          {Object.entries(providerLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-        </select>
-        <button disabled={!!busy || !normalizeQuery(query)}>Analizuj</button>
-        <button type="button" className="secondary" disabled={!!busy || !normalizeQuery(query)} onClick={() => void search(normalizeQuery(query))}>Szukaj nazwy</button>
+        <input id="market-query" type="search" maxLength={60} value={query} onChange={e => setQuery(e.target.value)} placeholder="np. AAPL, złoto, bitcoin, PKN.WA, EURPLN" autoComplete="off"/>
+        <button className="primary" disabled={!!busy || !normalizeQuery(query)}>Analizuj</button>
+        <button type="button" className="secondary" disabled={!!busy || !normalizeQuery(query)} onClick={() => void search(normalizeQuery(query))}>Szukaj po nazwie</button>
+      </div>
+      <div className="quick">
+        <span>Szybki wybór:</span>
+        {QUICK.map(q => <button key={q} type="button" className="chip" disabled={!!busy} onClick={() => { setQuery(q); void analyze(q); }}>{q}</button>)}
+        <label className="provider-select"><span>Źródło:</span>
+          <select value={provider} onChange={e => setProvider(e.target.value as Provider)}>
+            {Object.entries(providerLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+          </select></label>
       </div>
     </form>
-    {busy && <p role="status" className="hint">{busy}</p>}
+    {busy && <p role="status" className="busy"><span className="spinner" aria-hidden="true"/>{busy}</p>}
     {error && <p role="alert" className="market-error">{error}</p>}
     {candidates && <div className="candidates" role="region" aria-label="Wyniki wyszukiwania">
+      <div className="candidates-head"><b>Wyniki wyszukiwania</b><button type="button" className="link" onClick={() => setCandidates(undefined)}>Ukryj</button></div>
       {candidates.length === 0 ? <p>Brak wyników. Spróbuj symbolu giełdowego.</p> : candidates.map(c =>
         <button key={c.symbol} type="button" disabled={!!busy} onClick={() => { setQuery(c.symbol); void analyze(c.symbol, c.provider_hint as Provider, false, true); }}>
           <b>{c.symbol}</b> <span>{c.name ?? ''}</span> <small>{c.asset_class}{c.exchange ? ' · ' + c.exchange : ''}</small>
         </button>)}
     </div>}
 
-    <Overview items={watch} error={watchError} busy={!!busy} note={refreshNote} onOpen={item => item.latest ? void openStored(item.latest.assessment_id) : void analyze(item.query, item.provider_choice as Provider, false, item.provider_choice !== 'auto')} onRemove={s => void changeWatch(s, 'remove')} onRefresh={p => void refreshAll(p)}/>
-
-    {current && <AssessmentView key={current.assessment_id} stored={current} onWatch={!!onWatch} busy={!!busy}
+    {current ? <>
+      <div className="crumbs"><button type="button" className="link" onClick={() => { setCurrent(undefined); window.scrollTo({top: 0}); }}>← Ranking obserwowanych</button><span aria-hidden="true">/</span><span>{current.assessment.asset.display_symbol}</span></div>
+      <AssessmentView key={current.assessment_id} stored={current} onWatch={!!onWatch} busy={!!busy}
       onAddWatch={() => void changeWatch(current.assessment.asset.display_symbol, 'add', providerOf(current), true)}
-      onRefresh={() => void analyze(current.assessment.asset.display_symbol, providerOf(current), true, true)}/>}
-    <ProviderStatus/>
+      onRefresh={() => void analyze(current.assessment.asset.display_symbol, providerOf(current), true, true)}/>
+    </> : <>
+      <Summary items={watch}/>
+      <Overview items={watch} error={watchError} busy={!!busy} note={refreshNote} onOpen={item => item.latest ? void openStored(item.latest.assessment_id) : void analyze(item.query, item.provider_choice as Provider, false, item.provider_choice !== 'auto')} onRemove={s => void changeWatch(s, 'remove')} onRefresh={p => void refreshAll(p)}/>
+      <ProviderStatus/>
+    </>}
   </section>;
 }
 

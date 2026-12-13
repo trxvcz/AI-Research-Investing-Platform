@@ -1,5 +1,34 @@
 # Zadania
 
+## Plan: rozszerzone dane rynkowe — 2026-12-13 (niewdrożone)
+
+Plan wynika z przeglądu luk w analizie rynkowej. Szczegóły źródeł i prezentacji są w [MARKETS — plan rozwoju](docs/MARKETS.md#plan-rozwoju--rozszerzone-dane-rynkowe). Żadna pozycja nie jest wdrożona. Każde nowe źródło wymaga najpierw przeglądu regulaminu, hasha warunków, limitu i polityki danych w `config/provider-policy.json`.
+
+**Etap 1: bez nowych źródeł (dane już pobierane)**
+- [ ] P3-05a: metryki ryzyka: beta i korelacja z benchmarkiem, VaR/CVaR 95%, Sharpe, Sortino, czas wyjścia z drawdownu; braki pozostają brakami, okna przyczynowe, złote testy.
+- [ ] P3-05b: płynność: średni obrót dzienny, trend wolumenu, OBV, ostrzeżenie o małej płynności.
+- [ ] P3-05c: wycena spółek z USA: P/E, P/S, EV/EBITDA, FCF yield z ceny × liczby akcji z SEC i percentyl na tle własnej historii; `available_at` raportu respektowane (bez look-ahead).
+- [ ] P3-05d: sezonowość miesięczna (kontekst, nie składowa oceny) i macierz korelacji listy obserwowanych.
+- [ ] P2-03a: dywidendy i splity z Yahoo (`events=div,split`, ten sam dopuszczony endpoint) zapisane w migawce.
+- [ ] P5-05a: prezentacja: wykres wkładu składowych w ocenę, wykres pociskowy wyceny vs historia, znaczniki zdarzeń na wykresie ceny, kafelki ryzyka z jednozdaniową interpretacją, heatmapa zwrotów listy, świeżość danych przy każdej sekcji, „co zmieniłoby ocenę” (deterministyczne progi).
+
+**Etap 2: nowe darmowe źródła (po dopuszczeniu)**
+- [ ] P0-03c: przegląd regulaminów i limitów: FRED, CFTC COT, FINRA short interest, ECB Data Portal, GUS, Binance Futures (publiczne dane), zakres SEC dla Form 4/13F/8-K.
+- [ ] P2-03b: zdarzenia SEC: historyczne daty wyników (10-Q/10-K/8-K) i transakcje insiderów (Form 4) z wykrywaniem klastrów zakupów.
+- [ ] P2-03c: reżim makro: krzywa 10Y–2Y, stopy, spready kredytowe, VIX, dolar (FRED); stopy i inflacja PL/strefa euro (NBP, ECB, GUS); pasek reżimu nad rankingiem z ikoną, słowem i datą danych.
+- [ ] P2-03d: pozycjonowanie: CFTC COT dla surowców, walut i indeksów; FINRA short interest; 13F z jawnym opóźnieniem do 45 dni.
+- [ ] P2-03e: krypto: funding rate i open interest z publicznego API Binance Futures (osobne dopuszczenie).
+- [ ] P3-05e: włączenie nowych danych do reguły dopiero jako nowa wersja metodologii (`market-signal-v2`) po walidacji OOS z P3-04b.
+
+**Etap 3: opcjonalne lub płatne (decyzja właściciela)**
+- [ ] P2-03f: konsensus analityków i rewizje prognoz, zmienność implikowana z opcji, przyszłe daty wyników: tylko po wyborze licencjonowanego dostawcy i budżetu.
+- [ ] P2-03g: fundamenty i komunikaty GPW (ESPI/EBI): ustalenie legalnego źródła; obecnie największa luka dla rynku PL.
+- [ ] P4-02a: newsy i sentyment (SEC 8-K, ewentualnie GDELT) ze streszczeniem LLM tylko po bramce jakości i w budżecie.
+
+## Przebudowa interfejsu — 2026-12-13
+
+- [x] P5-04: nawigacja na trzy sekcje (Rynki, Spółki SEC, Zaplecze) z adresami w hash i zachowaniem stanu; karta wyszukiwania z szybkim wyborem; kafelki podsumowania rankingu; widok analizy z powrotem do rankingu; widoczne uruchamianie nowej analizy SEC zamiast ukrytego `<details>`; spójny system stylów (tokeny, przyciski główne i drugorzędne, karty, wskaźnik postępu z `prefers-reduced-motion`, układ mobilny). Odbiór: panel 114/114, Node 9/9, testy panel_server PASS, zrzuty desktop i 390 px.
+
 ## Analiza rynkowa dowolnych aktywów — 2026-12-13
 
 - [x] P0-03b: dopuszczenie źródeł cen Yahoo (ryzyko regulaminu zaakceptowane przez właściciela, tylko prywatnie), Tiingo (wymaga klucza; limity planu niepotwierdzone tekstem), Binance market-data-only i NBP; odnowienie SEC (nowy hash, okno 30 dni / 600 prób). [Dopuszczenie](docs/sources/MARKET_DATA_ADMISSION.md).
@@ -10,7 +39,7 @@
 Odbiór: 1756 Python PASS / 4 SKIP z PostgreSQL, panel 114/114, Node 9/9, build, ruff, mypy, schematy i OpenAPI PASS; niezależny QA z 13 uwagami, wszystkie HIGH/MEDIUM poprawione z testami. Szczegóły w [MARKETS](docs/MARKETS.md#weryfikacja--2026-12-13).
 - [ ] P3-04b: walidacja reguły walk-forward/OOS na szerszym uniwersum, koszty, korekta wielokrotnych testów; do tego czasu wyniki historyczne są ilustracyjne.
 - [ ] P2-02c: odnowienie przeglądu źródeł przed 2027-01-12; potwierdzenie warunków Tiingo na koncie właściciela; rozważenie licencjonowanego źródła zamiast Yahoo.
-- [ ] Fundamenty dla GPW/ETF/surowców (obecnie jawnie „nie dotyczy”), wycena (P/E, DCF) i dane intraday.
+- [ ] Fundamenty dla GPW/ETF/surowców (obecnie jawnie „nie dotyczy”), DCF i dane intraday; wycena mnożnikowa i GPW rozpisane w planie rozszerzonych danych (P3-05c, P2-03g).
 
 ## Eksport gotowej analizy — 2026-11-12
 

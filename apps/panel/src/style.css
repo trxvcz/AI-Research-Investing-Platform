@@ -51,3 +51,116 @@ button.secondary,.markets form button.secondary{background:#fff;color:#1c4437}
 .section-break{margin-top:3rem}.section-title{font:normal clamp(1.8rem,3.5vw,2.8rem)/1.1 Georgia,serif;letter-spacing:-.03em}
 .chart .ref-label{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
 .hero .stance{align-self:flex-start}.assessment .actions button{font-size:.9rem}
+
+/* ===== Design system v2 — app shell, navigation, surfaces (2026-12) ===== */
+:root{--ink:#14302a;--ink-2:#4b6158;--ink-3:#6c8077;--brand:#1d4d41;--brand-2:#2f6f5b;--brand-soft:#e3efe8;--accent:#c9822b;--bg:#f4f6f1;--surface:#fff;--line:#dbe3dc;--line-2:#c9d5cc;--radius:14px;--radius-sm:9px;--shadow:0 1px 2px rgba(20,48,42,.06),0 6px 20px -12px rgba(20,48,42,.18);font:16px/1.55 "Segoe UI Variable","Segoe UI",system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg)}
+body{min-height:100vh;display:flex;flex-direction:column}
+#root{flex:1;display:flex;flex-direction:column}
+.skip{position:absolute;left:-999px;top:.5rem;background:#fff;padding:.5rem 1rem;border-radius:8px;z-index:30}.skip:focus{left:1rem}
+
+/* top bar */
+header.topbar{position:sticky;top:0;z-index:20;padding:0;background:linear-gradient(180deg,#173c35,#14352f);box-shadow:0 2px 12px -6px rgba(0,0,0,.35);display:block}
+.topbar-inner{max-width:1240px;margin:auto;display:flex;align-items:center;gap:1.5rem;padding:.6rem 4vw;min-height:62px}
+.brand{display:flex;align-items:center;gap:.6rem;color:#fff;text-decoration:none;flex-shrink:0}
+.brand b{font:600 1.35rem Georgia,serif;letter-spacing:-.01em}
+.brand span:last-child{color:#a9c7ba;font-size:.85rem;border-left:1px solid #3d6457;padding-left:.6rem}
+.brand-mark{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:#e8b25c;color:#173c35;font:700 1.1rem Georgia,serif}
+.tabs{display:flex;gap:.25rem;margin-left:auto;background:rgba(255,255,255,.07);padding:.25rem;border-radius:11px}
+.tab{color:#d4e6dc;text-decoration:none;padding:.45rem .95rem;border-radius:8px;font-weight:600;font-size:.93rem;white-space:nowrap;transition:background .15s,color .15s}
+.tab:hover{background:rgba(255,255,255,.1);color:#fff}
+.tab.active-tab{background:#fff;color:#173c35;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.research-pill{color:#f3d9a8;border:1px solid rgba(243,217,168,.45);border-radius:99px;padding:.2rem .7rem;font-size:.75rem;font-weight:600;letter-spacing:.02em;white-space:nowrap}
+
+/* layout */
+main{width:100%;max-width:1240px;margin:0 auto;padding:2rem 4vw 3rem;flex:1}
+main:focus{outline:none}
+.page-head{margin:0 0 1.25rem}
+.page-head h1,main h1{font:500 clamp(1.9rem,3.6vw,2.7rem)/1.12 Georgia,serif;letter-spacing:-.025em;margin:.3rem 0 .45rem}
+.eyebrow{color:var(--brand-2);font-size:.72rem;letter-spacing:.16em;font-weight:700}
+.intro{color:var(--ink-2);max-width:75ch;margin:0}
+h2{font-size:1.25rem;letter-spacing:-.01em}h3{font-size:1.05rem}
+.footer{border-top:1px solid var(--line);color:var(--ink-3);font-size:.8rem;text-align:center;padding:1.1rem 4vw}.footer p{margin:0}
+
+/* controls */
+button,select,input,.actions a{border-radius:var(--radius-sm);border:1px solid var(--line-2);background:#fff;color:var(--brand);font-weight:500;transition:background .15s,border-color .15s,box-shadow .15s}
+button:hover:not(:disabled),.actions a:hover{border-color:var(--brand-2);background:#f6faf7}
+input,select{color:var(--ink)}
+input:focus,select:focus{border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(47,111,91,.18);outline:none}
+button.primary,form button:not(.secondary):not(.chip):not(.link),.markets form button.primary{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+button.primary:hover:not(:disabled),form button:not(.secondary):not(.chip):not(.link):hover:not(:disabled){background:var(--brand-2);border-color:var(--brand-2)}
+button.secondary{background:#fff;color:var(--brand)}
+button.link{border:0;background:none;padding:.2rem .1rem;color:var(--brand-2);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+button.link:hover:not(:disabled){background:none;color:var(--brand)}
+.chip{border-radius:99px;padding:.25rem .8rem;font-size:.85rem;background:var(--brand-soft);border-color:transparent;color:var(--brand)}
+.chip:hover:not(:disabled){background:#d3e7da;border-color:transparent}
+
+/* surfaces */
+aside,article,.panel-card,.overview,.assessment,.search-card,details.provider-status{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.panel-card{padding:1.25rem 1.4rem;min-width:0}
+.panel-card>:first-child{margin-top:0}
+
+/* markets: search card */
+.search-card{padding:1.25rem 1.4rem;margin:0 0 1rem;position:relative}
+.search-card>label{font-size:1.02rem;margin:0 0 .55rem}
+.search-card .market-row input{font-size:1.05rem;padding:.7rem 1rem}
+.quick{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin-top:.8rem;font-size:.85rem;color:var(--ink-2)}
+.provider-select{display:flex;align-items:center;gap:.4rem;margin:0 0 0 auto;font-weight:500}
+.provider-select select{padding:.3rem .5rem;font-size:.85rem}
+.busy{display:flex;align-items:center;gap:.6rem;color:var(--ink-2);background:var(--brand-soft);border-radius:var(--radius-sm);padding:.6rem .9rem}
+.spinner{width:16px;height:16px;border-radius:50%;border:2px solid #b9d3c5;border-top-color:var(--brand);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spinner{animation:none}}
+.candidates{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.2rem;box-shadow:var(--shadow);margin-bottom:1rem}
+.candidates-head{display:flex;justify-content:space-between;align-items:center;width:100%;margin-bottom:.4rem}
+.candidates button{border-radius:var(--radius-sm)}
+.crumbs{display:flex;align-items:center;gap:.5rem;margin:.25rem 0 .8rem;color:var(--ink-3);font-size:.9rem}
+
+/* markets: summary tiles */
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.75rem;margin:0 0 1rem}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:.9rem 1.1rem;box-shadow:var(--shadow);border-top:3px solid var(--line-2)}
+.tile small{color:var(--ink-2);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+.tile strong{display:block;font:500 1.9rem/1.2 Georgia,serif;margin:.2rem 0}
+.tile span{color:var(--ink-3);font-size:.82rem}
+.tile-good{border-top-color:#2e8b57}.tile-bad{border-top-color:#b42324}
+
+/* markets: overview + assessment */
+.overview{padding:1.2rem 1.4rem;margin:0 0 1rem}
+.overview .title{justify-content:flex-start}
+.overview .title h2{margin:0 auto 0 0}
+.task-table{border:1px solid var(--line);border-radius:var(--radius-sm)}
+.task-table th{background:#f7f9f6;color:var(--ink-2);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
+.task-table tbody tr:hover{background:#f8fbf9}
+.task-table tbody tr:last-child td,.task-table tbody tr:last-child th{border-bottom:0}
+.task-table tbody th{background:none;text-transform:none;letter-spacing:0;font-size:.9rem;color:var(--ink)}
+.assessment{padding:clamp(1.1rem,2.4vw,2rem)}
+.hero>div{border-radius:var(--radius-sm)}
+details.provider-status{padding:.8rem 1.2rem}
+
+/* SEC companies */
+.toolbar{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin:0 0 1rem}
+.search-form{display:flex;flex:1 1 340px;gap:.5rem}
+.search-form input{flex:1;max-width:none}
+.search-form button{margin:0}
+#launch-panel{margin:0 0 1rem}
+#launch-panel .launch{margin:0;background:none;border:0;padding:0}
+.workspace{margin-top:0}
+aside h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-2)}
+.pick{border-radius:var(--radius-sm);border-color:var(--line)}
+.active{background:var(--brand-soft);border-left:4px solid var(--brand-2)}
+
+/* operations */
+.ops-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr));gap:1rem;align-items:start}
+.ops-grid .wide{grid-column:1/-1}
+.ops-grid details{border-bottom:0}
+
+@media(max-width:820px){
+  .topbar-inner{flex-wrap:wrap;gap:.5rem 1rem;padding:.55rem 1rem}
+  .brand span:last-child,.research-pill{display:none}
+  .tabs{margin-left:0;width:100%;overflow-x:auto}
+  .tab{flex:1;text-align:center;padding:.45rem .5rem}
+  main{padding:1.25rem 1rem 2rem}
+  .provider-select{margin-left:0}
+}
+.ops-grid>.panel-card{background:none;border:0;box-shadow:none;padding:0}
+.ops-grid>.panel-card>*{margin:0;height:100%}
+.ops-grid>.panel-card>section,.ops-grid>.panel-card>article,.ops-grid>.panel-card>div{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.25rem 1.4rem}
