@@ -23,6 +23,10 @@ from alphasense.db_schema import (
     import_task_events,
     import_tasks,
     instruments,
+    market_assessments,
+    market_snapshot_bodies,
+    market_snapshots,
+    market_watchlist,
     provider_quota_windows,
     raw_snapshots,
     report_revisions,
@@ -159,6 +163,10 @@ class ReportStore:
                     document_task_events,
                     document_task_audits,
                     worker_sessions,
+                    market_snapshots,
+                    market_snapshot_bodies,
+                    market_assessments,
+                    market_watchlist,
                 ):
                     connection.execute(select(table).limit(0))
         except SQLAlchemyError:

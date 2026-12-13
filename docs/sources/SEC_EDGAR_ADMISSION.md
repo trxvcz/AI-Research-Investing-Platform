@@ -31,3 +31,7 @@ Kontynuacja odbioru 2026-11-05: po przerwie poprzednie okno wygasło. Ustawiono 
 ## Katalog emitentów — 2026-11-06
 
 Rozszerzenie tego samego publicznego źródła obejmuje wyłącznie https://www.sec.gov/files/company_tickers_exchange.json (oficjalny JSON zweryfikowany6 listopada). Katalog podaje CIK, nazwę, symbol i giełdę; nie dowodzi typu instrumentu ani kompletności danych fundamentalnych. Dopuszczone giełdy pilota to Nasdaq/XNAS i NYSE/XNYS. Odczyt zachowuje identyfikowany dostęp, TLS, brak przekierowań/proxy i istniejącą wspólną bramkę free-only, quota oraz pacing. Inne hosty/ścieżki nie są dopuszczone. Katalog jest bieżącym rejestrem, nie historycznym uniwersum PIT. Wybrany listing nadal musi być zweryfikowany w submissions przed rejestracją instrumentu.
+
+## Odnowienie przeglądu — 2026-12-13
+
+Poprzedni przegląd wygasł 2026-11-09, a bramka blokowała nowe pobrania SEC. Na decyzję właściciela ponownie pobrano stronę privacy-information z identyfikowanym User-Agent: 92711 bajtów, SHA256 `b09dfaa3d30a076bc1444f7864694dd0fd83451cd2879ec4229c910186aedfcb`, kopia w ignorowanym `.local-postgres/provider-evidence/2026-12-13/`. Nowy przegląd jest ważny do 2027-01-12T13:10Z. Zamiast okien dziennych ustawiono jedno okno 2026-12-13–2027-01-12 z limitem 600 prób (średnio 20 dziennie, bez twardego limitu dziennego). Zakres hostów, pacing i polityka danych bez zmian. Szczegóły: [MARKET_DATA_ADMISSION](MARKET_DATA_ADMISSION.md).

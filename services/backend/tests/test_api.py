@@ -171,6 +171,15 @@ def test_openapi_describes_input_and_validation_result(client: TestClient) -> No
     document = response.json()
     assert document["info"] == {"title": "AlphaSense Research API", "version": "0.1.0"}
     assert set(document["paths"]) == {
+        "/v1/panel/market-analyses",
+        "/v1/panel/market-search",
+        "/v1/panel/watchlist",
+        "/v1/panel/market-overview/refresh",
+        "/v1/markets/watchlist",
+        "/v1/markets/assessments",
+        "/v1/markets/assessments/{assessment_id}",
+        "/v1/markets/assessments/{assessment_id}/html",
+        "/v1/markets/providers",
         "/v1/panel/runs",
         "/v1/panel/catalog",
         "/v1/panel/catalog/refresh",

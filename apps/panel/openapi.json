@@ -2547,6 +2547,376 @@
         }
       }
     },
+    "/v1/panel/market-analyses": {
+      "post": {
+        "tags": [
+          "markets"
+        ],
+        "summary": "Analyze",
+        "operationId": "analyze_v1_panel_market_analyses_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalyzeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StoredAssessment"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/panel/market-search": {
+      "post": {
+        "tags": [
+          "markets"
+        ],
+        "summary": "Search",
+        "operationId": "search_v1_panel_market_search_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SearchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchResult"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/panel/watchlist": {
+      "post": {
+        "tags": [
+          "markets"
+        ],
+        "summary": "Watch",
+        "operationId": "watch_v1_panel_watchlist_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WatchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/WatchItem"
+                  },
+                  "type": "array",
+                  "title": "Response Watch V1 Panel Watchlist Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/panel/market-overview/refresh": {
+      "post": {
+        "tags": [
+          "markets"
+        ],
+        "summary": "Refresh",
+        "operationId": "refresh_v1_panel_market_overview_refresh_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OverviewRefresh"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/markets/watchlist": {
+      "get": {
+        "tags": [
+          "markets"
+        ],
+        "summary": "Watchlist",
+        "operationId": "watchlist_v1_markets_watchlist_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/WatchItem"
+                  },
+                  "type": "array",
+                  "title": "Response Watchlist V1 Markets Watchlist Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/markets/assessments": {
+      "get": {
+        "tags": [
+          "markets"
+        ],
+        "summary": "Assessments",
+        "operationId": "assessments_v1_markets_assessments_get",
+        "parameters": [
+          {
+            "name": "symbol",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 32
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Symbol"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AssessmentSummary"
+                  },
+                  "title": "Response Assessments V1 Markets Assessments Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/markets/assessments/{assessment_id}": {
+      "get": {
+        "tags": [
+          "markets"
+        ],
+        "summary": "Assessment",
+        "operationId": "assessment_v1_markets_assessments__assessment_id__get",
+        "parameters": [
+          {
+            "name": "assessment_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Assessment Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StoredAssessment"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/markets/providers": {
+      "get": {
+        "tags": [
+          "markets"
+        ],
+        "summary": "Providers",
+        "operationId": "providers_v1_markets_providers_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ProviderStatus"
+                  },
+                  "type": "array",
+                  "title": "Response Providers V1 Markets Providers Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/markets/assessments/{assessment_id}/html": {
+      "get": {
+        "tags": [
+          "markets"
+        ],
+        "summary": "Assessment Html",
+        "operationId": "assessment_html_v1_markets_assessments__assessment_id__html_get",
+        "parameters": [
+          {
+            "name": "assessment_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Assessment Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/health": {
       "get": {
         "summary": "Health",
@@ -3723,6 +4093,195 @@
         ],
         "title": "AiNarrative"
       },
+      "AnalyzeRequest": {
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 60,
+            "minLength": 1,
+            "title": "Query"
+          },
+          "provider": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "yahoo",
+              "tiingo",
+              "binance",
+              "nbp"
+            ],
+            "title": "Provider",
+            "default": "auto"
+          },
+          "refresh": {
+            "type": "boolean",
+            "title": "Refresh",
+            "default": false
+          },
+          "exact": {
+            "type": "boolean",
+            "title": "Exact",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "query"
+        ],
+        "title": "AnalyzeRequest"
+      },
+      "AssessmentSummary": {
+        "properties": {
+          "assessment_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Assessment Id"
+          },
+          "created_at": {
+            "not": {
+              "pattern": "\\s$"
+            },
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?(?:[Zz]|[+-]\\d{2}:\\d{2})$",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "display_symbol": {
+            "type": "string",
+            "title": "Display Symbol"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "asset_class": {
+            "type": "string",
+            "enum": [
+              "equity",
+              "etf",
+              "commodity",
+              "crypto",
+              "fx",
+              "index",
+              "fund",
+              "other"
+            ],
+            "title": "Asset Class"
+          },
+          "stance": {
+            "type": "string",
+            "enum": [
+              "pozytywna",
+              "neutralna",
+              "negatywna"
+            ],
+            "title": "Stance"
+          },
+          "score": {
+            "type": "number",
+            "title": "Score"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "wysoka",
+              "średnia",
+              "niska"
+            ],
+            "title": "Confidence"
+          },
+          "risk_level": {
+            "type": "string",
+            "title": "Risk Level"
+          },
+          "last_close": {
+            "type": "number",
+            "title": "Last Close"
+          },
+          "currency": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Currency"
+          },
+          "data_cutoff": {
+            "type": "string",
+            "format": "date",
+            "title": "Data Cutoff"
+          },
+          "return_1m": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Return 1M"
+          },
+          "return_3m": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Return 3M"
+          },
+          "return_12m": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Return 12M"
+          },
+          "stale": {
+            "type": "boolean",
+            "title": "Stale"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "assessment_id",
+          "created_at",
+          "display_symbol",
+          "name",
+          "asset_class",
+          "stance",
+          "score",
+          "confidence",
+          "risk_level",
+          "last_close",
+          "currency",
+          "data_cutoff",
+          "return_1m",
+          "return_3m",
+          "return_12m",
+          "stale"
+        ],
+        "title": "AssessmentSummary"
+      },
       "AvailableObservation": {
         "properties": {
           "metric": {
@@ -4016,6 +4575,159 @@
           "retrieved_at"
         ],
         "title": "CatalogPage"
+      },
+      "ChartSeries": {
+        "properties": {
+          "dates": {
+            "items": {
+              "type": "string",
+              "format": "date"
+            },
+            "type": "array",
+            "title": "Dates"
+          },
+          "close": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Close"
+          },
+          "sma50": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Sma50"
+          },
+          "sma200": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Sma200"
+          },
+          "volume": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Volume"
+          },
+          "rsi14": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Rsi14"
+          },
+          "macd_histogram": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Macd Histogram"
+          },
+          "drawdown": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Drawdown"
+          },
+          "benchmark_relative": {
+            "anyOf": [
+              {
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Benchmark Relative"
+          },
+          "price_basis": {
+            "type": "string",
+            "enum": [
+              "adjusted_close",
+              "close"
+            ],
+            "title": "Price Basis"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "dates",
+          "close",
+          "sma50",
+          "sma200",
+          "volume",
+          "rsi14",
+          "macd_histogram",
+          "drawdown",
+          "price_basis"
+        ],
+        "title": "ChartSeries"
       },
       "DocumentAgentResult": {
         "properties": {
@@ -6164,6 +6876,60 @@
         "type": "object",
         "title": "HealthResult"
       },
+      "HistoricalCheck": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "available",
+              "missing",
+              "not_applicable"
+            ],
+            "title": "Status"
+          },
+          "horizon_sessions": {
+            "type": "integer",
+            "title": "Horizon Sessions"
+          },
+          "buckets": {
+            "items": {
+              "$ref": "#/components/schemas/StanceBucket"
+            },
+            "type": "array",
+            "title": "Buckets"
+          },
+          "baseline_mean_forward_return": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Baseline Mean Forward Return"
+          },
+          "baseline_observations": {
+            "type": "integer",
+            "title": "Baseline Observations"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status",
+          "horizon_sessions",
+          "buckets",
+          "baseline_mean_forward_return",
+          "baseline_observations",
+          "note"
+        ],
+        "title": "HistoricalCheck"
+      },
       "ImportTaskEvent": {
         "properties": {
           "run_id": {
@@ -6836,6 +7602,361 @@
         ],
         "title": "LegacyInspection"
       },
+      "MarketAssessment": {
+        "properties": {
+          "contract_version": {
+            "type": "string",
+            "const": "market-assessment-v1",
+            "title": "Contract Version",
+            "default": "market-assessment-v1"
+          },
+          "methodology_version": {
+            "type": "string",
+            "const": "market-signal-v1",
+            "title": "Methodology Version",
+            "default": "market-signal-v1"
+          },
+          "asset": {
+            "$ref": "#/components/schemas/ResolvedAsset"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "asset_class": {
+            "type": "string",
+            "enum": [
+              "equity",
+              "etf",
+              "commodity",
+              "crypto",
+              "fx",
+              "index",
+              "fund",
+              "other"
+            ],
+            "title": "Asset Class"
+          },
+          "currency": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Currency"
+          },
+          "exchange": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Exchange"
+          },
+          "generated_at": {
+            "not": {
+              "pattern": "\\s$"
+            },
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?(?:[Zz]|[+-]\\d{2}:\\d{2})$",
+            "format": "date-time",
+            "title": "Generated At"
+          },
+          "data_cutoff": {
+            "type": "string",
+            "format": "date",
+            "title": "Data Cutoff"
+          },
+          "last_close": {
+            "type": "number",
+            "title": "Last Close"
+          },
+          "bars_used": {
+            "type": "integer",
+            "title": "Bars Used"
+          },
+          "stance": {
+            "type": "string",
+            "enum": [
+              "pozytywna",
+              "neutralna",
+              "negatywna"
+            ],
+            "title": "Stance"
+          },
+          "score": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": -100.0,
+            "title": "Score"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "wysoka",
+              "średnia",
+              "niska"
+            ],
+            "title": "Confidence"
+          },
+          "coverage": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Coverage"
+          },
+          "agreement": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agreement"
+          },
+          "horizon": {
+            "type": "string",
+            "title": "Horizon"
+          },
+          "risk_level": {
+            "type": "string",
+            "enum": [
+              "niskie",
+              "umiarkowane",
+              "wysokie",
+              "brak danych"
+            ],
+            "title": "Risk Level"
+          },
+          "components": {
+            "items": {
+              "$ref": "#/components/schemas/SignalComponent"
+            },
+            "type": "array",
+            "title": "Components"
+          },
+          "levels": {
+            "items": {
+              "$ref": "#/components/schemas/MarketLevel"
+            },
+            "type": "array",
+            "title": "Levels"
+          },
+          "metrics": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Metrics"
+          },
+          "historical_check": {
+            "$ref": "#/components/schemas/HistoricalCheck"
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/components/schemas/MarketFinding"
+            },
+            "type": "array",
+            "title": "Findings"
+          },
+          "chart": {
+            "$ref": "#/components/schemas/ChartSeries"
+          },
+          "benchmark_symbol": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Benchmark Symbol"
+          },
+          "sources": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Sources"
+          },
+          "source_sha256": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Source Sha256"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limitations"
+          },
+          "disclaimer": {
+            "type": "string",
+            "title": "Disclaimer",
+            "default": "Wyłącznie research. Ocena jest regułowym, niespersonalizowanym podsumowaniem sygnałów z danych historycznych; nie jest poradą inwestycyjną ani instrukcją zawarcia transakcji. Wyniki historyczne nie gwarantują przyszłych."
+          },
+          "checksum": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Checksum"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "asset",
+          "name",
+          "asset_class",
+          "currency",
+          "exchange",
+          "generated_at",
+          "data_cutoff",
+          "last_close",
+          "bars_used",
+          "stance",
+          "score",
+          "confidence",
+          "coverage",
+          "horizon",
+          "risk_level",
+          "components",
+          "levels",
+          "metrics",
+          "historical_check",
+          "findings",
+          "chart",
+          "benchmark_symbol",
+          "sources",
+          "source_sha256",
+          "limitations",
+          "checksum"
+        ],
+        "title": "MarketAssessment"
+      },
+      "MarketFinding": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "fakt",
+              "obliczenie",
+              "interpretacja",
+              "niepewność"
+            ],
+            "title": "Kind"
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 600,
+            "minLength": 1,
+            "title": "Text"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "kind",
+          "text"
+        ],
+        "title": "MarketFinding"
+      },
+      "MarketLevel": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "title": "Key"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "key",
+          "label",
+          "value",
+          "note"
+        ],
+        "title": "MarketLevel"
+      },
+      "OverviewRefresh": {
+        "properties": {
+          "refreshed": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Refreshed"
+          },
+          "failed": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Failed"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/WatchItem"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "refreshed",
+          "failed",
+          "items"
+        ],
+        "title": "OverviewRefresh"
+      },
       "PanelAnalysisRequest": {
         "properties": {
           "symbol": {
@@ -7078,6 +8199,79 @@
         ],
         "title": "PanelRunPage"
       },
+      "ProviderStatus": {
+        "properties": {
+          "provider_id": {
+            "type": "string",
+            "title": "Provider Id"
+          },
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled"
+          },
+          "configured": {
+            "type": "boolean",
+            "title": "Configured"
+          },
+          "review_expires_at": {
+            "anyOf": [
+              {
+                "not": {
+                  "pattern": "\\s$"
+                },
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?(?:[Zz]|[+-]\\d{2}:\\d{2})$",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Review Expires At"
+          },
+          "quota_limit": {
+            "type": "integer",
+            "title": "Quota Limit"
+          },
+          "quota_used": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quota Used"
+          },
+          "window_end": {
+            "not": {
+              "pattern": "\\s$"
+            },
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?(?:[Zz]|[+-]\\d{2}:\\d{2})$",
+            "format": "date-time",
+            "title": "Window End"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "provider_id",
+          "enabled",
+          "configured",
+          "review_expires_at",
+          "quota_limit",
+          "quota_used",
+          "window_end",
+          "note"
+        ],
+        "title": "ProviderStatus"
+      },
       "RatioOperand": {
         "properties": {
           "metric": {
@@ -7122,6 +8316,18 @@
           "source_sha256"
         ],
         "title": "RatioOperand"
+      },
+      "RefreshRequest": {
+        "properties": {
+          "refresh_prices": {
+            "type": "boolean",
+            "title": "Refresh Prices",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "RefreshRequest"
       },
       "ReportRevision": {
         "properties": {
@@ -7510,6 +8716,80 @@
           "observations"
         ],
         "title": "ResearchInput"
+      },
+      "ResolvedAsset": {
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1,
+            "title": "Query"
+          },
+          "provider_id": {
+            "type": "string",
+            "enum": [
+              "yahoo-chart-public-v1",
+              "tiingo-eod-v1",
+              "binance-market-data-v1",
+              "nbp-api-v1"
+            ],
+            "title": "Provider Id"
+          },
+          "provider_symbol": {
+            "type": "string",
+            "title": "Provider Symbol"
+          },
+          "display_symbol": {
+            "type": "string",
+            "title": "Display Symbol"
+          },
+          "asset_class": {
+            "type": "string",
+            "enum": [
+              "equity",
+              "etf",
+              "commodity",
+              "crypto",
+              "fx",
+              "index",
+              "fund",
+              "other"
+            ],
+            "title": "Asset Class"
+          },
+          "asset_class_source": {
+            "type": "string",
+            "enum": [
+              "provider",
+              "alias",
+              "rule"
+            ],
+            "title": "Asset Class Source"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "query",
+          "provider_id",
+          "provider_symbol",
+          "display_symbol",
+          "asset_class",
+          "asset_class_source"
+        ],
+        "title": "ResolvedAsset"
       },
       "RevisionInfo": {
         "properties": {
@@ -9018,6 +10298,121 @@
         ],
         "title": "ScheduleRecord"
       },
+      "SearchCandidate": {
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "title": "Symbol"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "asset_class": {
+            "type": "string",
+            "enum": [
+              "equity",
+              "etf",
+              "commodity",
+              "crypto",
+              "fx",
+              "index",
+              "fund",
+              "other"
+            ],
+            "title": "Asset Class"
+          },
+          "exchange": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Exchange"
+          },
+          "provider_hint": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "yahoo",
+              "tiingo",
+              "binance",
+              "nbp"
+            ],
+            "title": "Provider Hint"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "symbol",
+          "asset_class",
+          "provider_hint"
+        ],
+        "title": "SearchCandidate"
+      },
+      "SearchRequest": {
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 60,
+            "minLength": 1,
+            "title": "Query"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "query"
+        ],
+        "title": "SearchRequest"
+      },
+      "SearchResult": {
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1,
+            "title": "Query"
+          },
+          "candidates": {
+            "items": {
+              "$ref": "#/components/schemas/SearchCandidate"
+            },
+            "type": "array",
+            "title": "Candidates"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "alias",
+              "provider",
+              "alias+provider"
+            ],
+            "title": "Source"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "query",
+          "candidates",
+          "source"
+        ],
+        "title": "SearchResult"
+      },
       "SecImportRequest": {
         "properties": {
           "cik": {
@@ -9103,6 +10498,83 @@
           "run_id"
         ],
         "title": "SecImportRequest"
+      },
+      "SignalComponent": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 1,
+            "title": "Key"
+          },
+          "label": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Label"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "available",
+              "missing",
+              "not_applicable"
+            ],
+            "title": "Status"
+          },
+          "score": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 2.0,
+                "minimum": -2.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Score"
+          },
+          "weight": {
+            "type": "number",
+            "maximum": 5.0,
+            "minimum": 0.0,
+            "title": "Weight"
+          },
+          "evidence": {
+            "type": "string",
+            "maxLength": 600,
+            "minLength": 1,
+            "title": "Evidence"
+          },
+          "values": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Values"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "key",
+          "label",
+          "status",
+          "weight",
+          "evidence"
+        ],
+        "title": "SignalComponent"
       },
       "SnapshotCreate": {
         "properties": {
@@ -9694,6 +11166,108 @@
         ],
         "title": "SourceProvenance"
       },
+      "StanceBucket": {
+        "properties": {
+          "stance": {
+            "type": "string",
+            "enum": [
+              "pozytywna",
+              "neutralna",
+              "negatywna"
+            ],
+            "title": "Stance"
+          },
+          "observations": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Observations"
+          },
+          "mean_forward_return": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mean Forward Return"
+          },
+          "share_positive": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Share Positive"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "stance",
+          "observations",
+          "mean_forward_return",
+          "share_positive"
+        ],
+        "title": "StanceBucket"
+      },
+      "StoredAssessment": {
+        "properties": {
+          "assessment_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Assessment Id"
+          },
+          "created_at": {
+            "not": {
+              "pattern": "\\s$"
+            },
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?(?:[Zz]|[+-]\\d{2}:\\d{2})$",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "prices_from_cache": {
+            "type": "boolean",
+            "title": "Prices From Cache"
+          },
+          "snapshot_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Snapshot Id"
+          },
+          "benchmark_snapshot_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Benchmark Snapshot Id"
+          },
+          "assessment": {
+            "$ref": "#/components/schemas/MarketAssessment"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "assessment_id",
+          "created_at",
+          "prices_from_cache",
+          "snapshot_id",
+          "benchmark_snapshot_id",
+          "assessment"
+        ],
+        "title": "StoredAssessment"
+      },
       "StoredRevisionInfo": {
         "properties": {
           "report_id": {
@@ -10223,6 +11797,100 @@
           "not_applicable_count"
         ],
         "title": "ValidationResult"
+      },
+      "WatchItem": {
+        "properties": {
+          "display_symbol": {
+            "type": "string",
+            "title": "Display Symbol"
+          },
+          "query": {
+            "type": "string",
+            "title": "Query"
+          },
+          "provider_choice": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "yahoo",
+              "tiingo",
+              "binance",
+              "nbp"
+            ],
+            "title": "Provider Choice"
+          },
+          "added_at": {
+            "not": {
+              "pattern": "\\s$"
+            },
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?(?:[Zz]|[+-]\\d{2}:\\d{2})$",
+            "format": "date-time",
+            "title": "Added At"
+          },
+          "latest": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AssessmentSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "display_symbol",
+          "query",
+          "provider_choice",
+          "added_at",
+          "latest"
+        ],
+        "title": "WatchItem"
+      },
+      "WatchRequest": {
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 60,
+            "minLength": 1,
+            "title": "Query"
+          },
+          "provider": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "yahoo",
+              "tiingo",
+              "binance",
+              "nbp"
+            ],
+            "title": "Provider",
+            "default": "auto"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "add",
+              "remove"
+            ],
+            "title": "Action"
+          },
+          "exact": {
+            "type": "boolean",
+            "title": "Exact",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "query",
+          "action"
+        ],
+        "title": "WatchRequest"
       },
       "WorkerJobRecord": {
         "properties": {

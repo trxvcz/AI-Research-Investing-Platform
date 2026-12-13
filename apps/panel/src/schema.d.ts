@@ -674,6 +674,159 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/panel/market-analyses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Analyze */
+        post: operations["analyze_v1_panel_market_analyses_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/panel/market-search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Search */
+        post: operations["search_v1_panel_market_search_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/panel/watchlist": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Watch */
+        post: operations["watch_v1_panel_watchlist_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/panel/market-overview/refresh": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Refresh */
+        post: operations["refresh_v1_panel_market_overview_refresh_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/markets/watchlist": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Watchlist */
+        get: operations["watchlist_v1_markets_watchlist_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/markets/assessments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Assessments */
+        get: operations["assessments_v1_markets_assessments_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/markets/assessments/{assessment_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Assessment */
+        get: operations["assessment_v1_markets_assessments__assessment_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/markets/providers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Providers */
+        get: operations["providers_v1_markets_providers_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/markets/assessments/{assessment_id}/html": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Assessment Html */
+        get: operations["assessment_html_v1_markets_assessments__assessment_id__html_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/health": {
         parameters: {
             query?: never;
@@ -1079,6 +1232,80 @@ export interface components {
             /** Limitations */
             limitations: string[];
         };
+        /** AnalyzeRequest */
+        AnalyzeRequest: {
+            /** Query */
+            query: string;
+            /**
+             * Provider
+             * @default auto
+             * @enum {string}
+             */
+            provider: "auto" | "yahoo" | "tiingo" | "binance" | "nbp";
+            /**
+             * Refresh
+             * @default false
+             */
+            refresh: boolean;
+            /**
+             * Exact
+             * @default false
+             */
+            exact: boolean;
+        };
+        /** AssessmentSummary */
+        AssessmentSummary: {
+            /**
+             * Assessment Id
+             * Format: uuid
+             */
+            assessment_id: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Display Symbol */
+            display_symbol: string;
+            /** Name */
+            name: string | null;
+            /**
+             * Asset Class
+             * @enum {string}
+             */
+            asset_class: "equity" | "etf" | "commodity" | "crypto" | "fx" | "index" | "fund" | "other";
+            /**
+             * Stance
+             * @enum {string}
+             */
+            stance: "pozytywna" | "neutralna" | "negatywna";
+            /** Score */
+            score: number;
+            /**
+             * Confidence
+             * @enum {string}
+             */
+            confidence: "wysoka" | "średnia" | "niska";
+            /** Risk Level */
+            risk_level: string;
+            /** Last Close */
+            last_close: number;
+            /** Currency */
+            currency: string | null;
+            /**
+             * Data Cutoff
+             * Format: date
+             */
+            data_cutoff: string;
+            /** Return 1M */
+            return_1m: number | null;
+            /** Return 3M */
+            return_3m: number | null;
+            /** Return 12M */
+            return_12m: number | null;
+            /** Stale */
+            stale: boolean;
+        };
         /** AvailableObservation */
         AvailableObservation: {
             /** Metric */
@@ -1177,6 +1404,32 @@ export interface components {
              * @default https://www.sec.gov/files/company_tickers_exchange.json
              */
             source_url: string;
+        };
+        /** ChartSeries */
+        ChartSeries: {
+            /** Dates */
+            dates: string[];
+            /** Close */
+            close: (number | null)[];
+            /** Sma50 */
+            sma50: (number | null)[];
+            /** Sma200 */
+            sma200: (number | null)[];
+            /** Volume */
+            volume: (number | null)[];
+            /** Rsi14 */
+            rsi14: (number | null)[];
+            /** Macd Histogram */
+            macd_histogram: (number | null)[];
+            /** Drawdown */
+            drawdown: (number | null)[];
+            /** Benchmark Relative */
+            benchmark_relative?: (number | null)[] | null;
+            /**
+             * Price Basis
+             * @enum {string}
+             */
+            price_basis: "adjusted_close" | "close";
         };
         /** DocumentAgentResult */
         DocumentAgentResult: {
@@ -1900,6 +2153,24 @@ export interface components {
              */
             external_providers_enabled: boolean;
         };
+        /** HistoricalCheck */
+        HistoricalCheck: {
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "available" | "missing" | "not_applicable";
+            /** Horizon Sessions */
+            horizon_sessions: number;
+            /** Buckets */
+            buckets: components["schemas"]["StanceBucket"][];
+            /** Baseline Mean Forward Return */
+            baseline_mean_forward_return: number | null;
+            /** Baseline Observations */
+            baseline_observations: number;
+            /** Note */
+            note: string;
+        };
         /** ImportTaskEvent */
         ImportTaskEvent: {
             /**
@@ -2132,6 +2403,129 @@ export interface components {
                 "snapshot_provenance"
             ];
         };
+        /** MarketAssessment */
+        MarketAssessment: {
+            /**
+             * Contract Version
+             * @default market-assessment-v1
+             * @constant
+             */
+            contract_version: "market-assessment-v1";
+            /**
+             * Methodology Version
+             * @default market-signal-v1
+             * @constant
+             */
+            methodology_version: "market-signal-v1";
+            asset: components["schemas"]["ResolvedAsset"];
+            /** Name */
+            name: string | null;
+            /**
+             * Asset Class
+             * @enum {string}
+             */
+            asset_class: "equity" | "etf" | "commodity" | "crypto" | "fx" | "index" | "fund" | "other";
+            /** Currency */
+            currency: string | null;
+            /** Exchange */
+            exchange: string | null;
+            /**
+             * Generated At
+             * Format: date-time
+             */
+            generated_at: string;
+            /**
+             * Data Cutoff
+             * Format: date
+             */
+            data_cutoff: string;
+            /** Last Close */
+            last_close: number;
+            /** Bars Used */
+            bars_used: number;
+            /**
+             * Stance
+             * @enum {string}
+             */
+            stance: "pozytywna" | "neutralna" | "negatywna";
+            /** Score */
+            score: number;
+            /**
+             * Confidence
+             * @enum {string}
+             */
+            confidence: "wysoka" | "średnia" | "niska";
+            /** Coverage */
+            coverage: number;
+            /** Agreement */
+            agreement?: number | null;
+            /** Horizon */
+            horizon: string;
+            /**
+             * Risk Level
+             * @enum {string}
+             */
+            risk_level: "niskie" | "umiarkowane" | "wysokie" | "brak danych";
+            /** Components */
+            components: components["schemas"]["SignalComponent"][];
+            /** Levels */
+            levels: components["schemas"]["MarketLevel"][];
+            /** Metrics */
+            metrics: {
+                [key: string]: number | null;
+            };
+            historical_check: components["schemas"]["HistoricalCheck"];
+            /** Findings */
+            findings: components["schemas"]["MarketFinding"][];
+            chart: components["schemas"]["ChartSeries"];
+            /** Benchmark Symbol */
+            benchmark_symbol: string | null;
+            /** Sources */
+            sources: string[];
+            /** Source Sha256 */
+            source_sha256: string[];
+            /** Limitations */
+            limitations: string[];
+            /**
+             * Disclaimer
+             * @default Wyłącznie research. Ocena jest regułowym, niespersonalizowanym podsumowaniem sygnałów z danych historycznych; nie jest poradą inwestycyjną ani instrukcją zawarcia transakcji. Wyniki historyczne nie gwarantują przyszłych.
+             */
+            disclaimer: string;
+            /** Checksum */
+            checksum: string;
+        };
+        /** MarketFinding */
+        MarketFinding: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "fakt" | "obliczenie" | "interpretacja" | "niepewność";
+            /** Text */
+            text: string;
+        };
+        /** MarketLevel */
+        MarketLevel: {
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /** Value */
+            value: number | null;
+            /** Note */
+            note: string;
+        };
+        /** OverviewRefresh */
+        OverviewRefresh: {
+            /** Refreshed */
+            refreshed: string[];
+            /** Failed */
+            failed: {
+                [key: string]: string;
+            };
+            /** Items */
+            items: components["schemas"]["WatchItem"][];
+        };
         /** PanelAnalysisRequest */
         PanelAnalysisRequest: {
             /** Symbol */
@@ -2199,6 +2593,28 @@ export interface components {
             /** Next After Id */
             next_after_id: string | null;
         };
+        /** ProviderStatus */
+        ProviderStatus: {
+            /** Provider Id */
+            provider_id: string;
+            /** Enabled */
+            enabled: boolean;
+            /** Configured */
+            configured: boolean;
+            /** Review Expires At */
+            review_expires_at: string | null;
+            /** Quota Limit */
+            quota_limit: number;
+            /** Quota Used */
+            quota_used: number | null;
+            /**
+             * Window End
+             * Format: date-time
+             */
+            window_end: string;
+            /** Note */
+            note: string;
+        };
         /** RatioOperand */
         RatioOperand: {
             /**
@@ -2215,6 +2631,14 @@ export interface components {
             source_snapshot_id: string;
             /** Source Sha256 */
             source_sha256: string;
+        };
+        /** RefreshRequest */
+        RefreshRequest: {
+            /**
+             * Refresh Prices
+             * @default false
+             */
+            refresh_prices: boolean;
         };
         /** ReportRevision */
         ReportRevision: {
@@ -2332,6 +2756,32 @@ export interface components {
             data_origin: "synthetic" | "live";
             /** Observations */
             observations: (components["schemas"]["AvailableObservation"] | components["schemas"]["AbsentObservation"])[];
+        };
+        /** ResolvedAsset */
+        ResolvedAsset: {
+            /** Query */
+            query: string;
+            /**
+             * Provider Id
+             * @enum {string}
+             */
+            provider_id: "yahoo-chart-public-v1" | "tiingo-eod-v1" | "binance-market-data-v1" | "nbp-api-v1";
+            /** Provider Symbol */
+            provider_symbol: string;
+            /** Display Symbol */
+            display_symbol: string;
+            /**
+             * Asset Class
+             * @enum {string}
+             */
+            asset_class: "equity" | "etf" | "commodity" | "crypto" | "fx" | "index" | "fund" | "other";
+            /**
+             * Asset Class Source
+             * @enum {string}
+             */
+            asset_class_source: "provider" | "alias" | "rule";
+            /** Name */
+            name?: string | null;
         };
         /** RevisionInfo */
         RevisionInfo: {
@@ -2822,6 +3272,42 @@ export interface components {
             /** Last Run Id */
             last_run_id: string | null;
         };
+        /** SearchCandidate */
+        SearchCandidate: {
+            /** Symbol */
+            symbol: string;
+            /** Name */
+            name?: string | null;
+            /**
+             * Asset Class
+             * @enum {string}
+             */
+            asset_class: "equity" | "etf" | "commodity" | "crypto" | "fx" | "index" | "fund" | "other";
+            /** Exchange */
+            exchange?: string | null;
+            /**
+             * Provider Hint
+             * @enum {string}
+             */
+            provider_hint: "auto" | "yahoo" | "tiingo" | "binance" | "nbp";
+        };
+        /** SearchRequest */
+        SearchRequest: {
+            /** Query */
+            query: string;
+        };
+        /** SearchResult */
+        SearchResult: {
+            /** Query */
+            query: string;
+            /** Candidates */
+            candidates: components["schemas"]["SearchCandidate"][];
+            /**
+             * Source
+             * @enum {string}
+             */
+            source: "alias" | "provider" | "alias+provider";
+        };
         /** SecImportRequest */
         SecImportRequest: {
             /** Cik */
@@ -2860,6 +3346,28 @@ export interface components {
              * @default false
              */
             refresh: boolean;
+        };
+        /** SignalComponent */
+        SignalComponent: {
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "available" | "missing" | "not_applicable";
+            /** Score */
+            score?: number | null;
+            /** Weight */
+            weight: number;
+            /** Evidence */
+            evidence: string;
+            /** Values */
+            values?: {
+                [key: string]: number | string | null;
+            };
         };
         /** SnapshotCreate */
         SnapshotCreate: {
@@ -3050,6 +3558,43 @@ export interface components {
             /** License */
             license: string;
         };
+        /** StanceBucket */
+        StanceBucket: {
+            /**
+             * Stance
+             * @enum {string}
+             */
+            stance: "pozytywna" | "neutralna" | "negatywna";
+            /** Observations */
+            observations: number;
+            /** Mean Forward Return */
+            mean_forward_return: number | null;
+            /** Share Positive */
+            share_positive: number | null;
+        };
+        /** StoredAssessment */
+        StoredAssessment: {
+            /**
+             * Assessment Id
+             * Format: uuid
+             */
+            assessment_id: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Prices From Cache */
+            prices_from_cache: boolean;
+            /**
+             * Snapshot Id
+             * Format: uuid
+             */
+            snapshot_id: string;
+            /** Benchmark Snapshot Id */
+            benchmark_snapshot_id: string | null;
+            assessment: components["schemas"]["MarketAssessment"];
+        };
         /** StoredRevisionInfo */
         StoredRevisionInfo: {
             /**
@@ -3231,6 +3776,45 @@ export interface components {
             missing_count: number;
             /** Not Applicable Count */
             not_applicable_count: number;
+        };
+        /** WatchItem */
+        WatchItem: {
+            /** Display Symbol */
+            display_symbol: string;
+            /** Query */
+            query: string;
+            /**
+             * Provider Choice
+             * @enum {string}
+             */
+            provider_choice: "auto" | "yahoo" | "tiingo" | "binance" | "nbp";
+            /**
+             * Added At
+             * Format: date-time
+             */
+            added_at: string;
+            latest: components["schemas"]["AssessmentSummary"] | null;
+        };
+        /** WatchRequest */
+        WatchRequest: {
+            /** Query */
+            query: string;
+            /**
+             * Provider
+             * @default auto
+             * @enum {string}
+             */
+            provider: "auto" | "yahoo" | "tiingo" | "binance" | "nbp";
+            /**
+             * Action
+             * @enum {string}
+             */
+            action: "add" | "remove";
+            /**
+             * Exact
+             * @default false
+             */
+            exact: boolean;
         };
         /** WorkerJobRecord */
         WorkerJobRecord: {
@@ -4843,6 +5427,272 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["WorkerSessionRecord"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    analyze_v1_panel_market_analyses_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AnalyzeRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StoredAssessment"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    search_v1_panel_market_search_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SearchRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SearchResult"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    watch_v1_panel_watchlist_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WatchRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WatchItem"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    refresh_v1_panel_market_overview_refresh_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RefreshRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OverviewRefresh"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    watchlist_v1_markets_watchlist_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WatchItem"][];
+                };
+            };
+        };
+    };
+    assessments_v1_markets_assessments_get: {
+        parameters: {
+            query?: {
+                symbol?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssessmentSummary"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    assessment_v1_markets_assessments__assessment_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                assessment_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StoredAssessment"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    providers_v1_markets_providers_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProviderStatus"][];
+                };
+            };
+        };
+    };
+    assessment_html_v1_markets_assessments__assessment_id__html_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                assessment_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/html": string;
                 };
             };
             /** @description Validation Error */

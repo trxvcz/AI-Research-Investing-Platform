@@ -1,5 +1,9 @@
 # AlphaSense starter
 
+## Analiza i rekomendacje rynkowe dla dowolnych aktywów — 2026-12-13
+
+Na górze panelu wpisz dowolne aktywo: akcję z USA lub GPW, ETF, surowiec (np. „złoto”, „ropa”), kryptowalutę, parę walutową lub nazwę spółki. Dostaniesz deterministyczną ocenę badawczą (pozytywna/neutralna/negatywna, −100…+100) z jakościową pewnością, poziomem ryzyka, wykresami (cena i SMA, RSI, MACD, spadek od szczytu, siła względna), poziomami cenowymi i sprawdzeniem reguły na historii. Lista obserwowanych tworzy ranking rekomendacji. Ceny pochodzą z Yahoo (decyzja właściciela, wyłącznie użytek prywatny), z Tiingo (opcjonalny klucz) oraz z oficjalnych API Binance i NBP. Każde wywołanie przechodzi przez bramkę free-only z limitem i cache 6 h. Spółki z USA z zapisanym raportem SEC dostają składnik fundamentalny. To wyłącznie research, bez zleceń i porad. [Użycie i metodologia](docs/MARKETS.md), [dopuszczenie źródeł i ryzyka licencyjne](docs/sources/MARKET_DATA_ADMISSION.md).
+
 ## Eksport gotowej analizy
 
 Przy zapisanej analizie AI wybierz **Pobierz pełną analizę HTML** lub **JSON**. Eksport zawiera wybraną wersję narracji, cytowania, historię, wskaźniki i źródła. HTML można czytać bez aplikacji; pobranie nie wywołuje modelu. [Zakres i ograniczenia](docs/RESEARCH_EXPORT.md).

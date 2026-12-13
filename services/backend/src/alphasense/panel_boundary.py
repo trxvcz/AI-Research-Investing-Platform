@@ -15,6 +15,10 @@ WRITE_PATHS = frozenset(
         "/v1/panel/ai-analyses",
         "/v1/panel/document-tasks",
         "/v1/panel/schedules",
+        "/v1/panel/market-analyses",
+        "/v1/panel/market-search",
+        "/v1/panel/watchlist",
+        "/v1/panel/market-overview/refresh",
     }
 )
 _UUID = r"[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"

@@ -30,6 +30,7 @@ from alphasense.financial_ratios_api import router as financial_ratios_router
 from alphasense.instrument_api import router as instrument_router
 from alphasense.instruments import InstrumentConflict, InstrumentNotFound
 from alphasense.legacy import InvalidReportError, ReportInspection, inspect_report
+from alphasense.market_api import router as market_router
 from alphasense.panel_api import router as panel_router
 from alphasense.panel_launch import router as panel_launch_router
 from alphasense.report_contracts import ReportRevision, ReportUUID
@@ -63,6 +64,7 @@ app.include_router(financial_ratios_router)
 app.include_router(research_export_router)
 app.include_router(document_task_router)
 app.include_router(worker_session_router)
+app.include_router(market_router)
 app.add_middleware(SnapshotBodyLimit)
 app.add_middleware(DocumentBodyLimit)
 
