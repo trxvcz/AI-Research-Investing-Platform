@@ -1,8 +1,20 @@
 # Zadania
 
+## Analiza rynkowa dowolnych aktywów — 2026-12-13
+
+- [x] P0-03b: dopuszczenie źródeł cen Yahoo (ryzyko regulaminu zaakceptowane przez właściciela, tylko prywatnie), Tiingo (wymaga klucza; limity planu niepotwierdzone tekstem), Binance market-data-only i NBP; odnowienie SEC (nowy hash, okno 30 dni / 600 prób). [Dopuszczenie](docs/sources/MARKET_DATA_ADMISSION.md).
+- [x] P2-02b: adaptery EOD z parserami (bez zerowania braków, pomijanie niepełnej sesji), cache 6 h i niezmienne migawki z dokładnymi bajtami (migracja 0017 po pg_dump).
+- [x] P3-03a: deterministyczne wskaźniki przyczynowe (SMA/EMA/RSI/MACD/ATR/zmienność/drawdown) ze złotymi testami i testem braku look-ahead.
+- [x] P3-04a: reguła `market-signal-v1`: składowe z wagami, benchmark, opcjonalne fundamenty z archiwum SEC, jakościowa pewność, sprawdzenie w próbie 20 sesji, suma kontrolna.
+- [x] P5-03a: sekcja panelu „Analiza i rekomendacje rynkowe”: wyszukiwanie dowolnych aktywów, ranking listy obserwowanych, wykresy z kursorem/klawiaturą/tabelą, raport HTML/JSON. [Użycie](docs/MARKETS.md).
+Odbiór: 1756 Python PASS / 4 SKIP z PostgreSQL, panel 114/114, Node 9/9, build, ruff, mypy, schematy i OpenAPI PASS; niezależny QA z 13 uwagami, wszystkie HIGH/MEDIUM poprawione z testami. Szczegóły w [MARKETS](docs/MARKETS.md#weryfikacja--2026-12-13).
+- [ ] P3-04b: walidacja reguły walk-forward/OOS na szerszym uniwersum, koszty, korekta wielokrotnych testów; do tego czasu wyniki historyczne są ilustracyjne.
+- [ ] P2-02c: odnowienie przeglądu źródeł przed 2027-01-12; potwierdzenie warunków Tiingo na koncie właściciela; rozważenie licencjonowanego źródła zamiast Yahoo.
+- [ ] Fundamenty dla GPW/ETF/surowców (obecnie jawnie „nie dotyczy”), wycena (P/E, DCF) i dane intraday.
+
 ## Eksport gotowej analizy — 2026-11-12
 
-- [ ] P5-02a: deterministyczny pełny eksport JSON i statyczny HTML, wybrany zapisanyAIv1/v2 lub jawny brakAI, historia/wskaźniki/dowody i kontrola tożsamości. [Zakres](docs/RESEARCH_EXPORT.md). Implementacja i odbiór w toku.
+- [x] P5-02a: deterministyczny pełny eksport JSON i statyczny HTML, wybrany zapisanyAIv1/v2 lub jawny brakAI, historia/wskaźniki/dowody i kontrola tożsamości. [Zakres](docs/RESEARCH_EXPORT.md). Implementacja i rzeczywisty odbiór zakończone.
 
 
 ## Wykresy historii — 2026-11-12
@@ -174,3 +186,5 @@ Odbiór AI z historią2026-11-12:1617PythonPASS/1SKIP w pełnym przebiegu Postgr
 Odbiór wskaźników2026-11-12:1649PythonPASS/1SKIP w pełnej regresji PostgreSQL; osobno końcowe42testy wskaźników/API PASS, w tym10przypadków dodanych po kolekcji pełnego przebiegu. Panel98/98, Node9/9, build/Ruff/format/mypy84modułów/schematy/OpenAPI/pipcheckPASS. NiezależnyQA bez blokerów; rzeczywisteGOOGL3wyniki+9braków, AAPL12wyników, walidator frontendowy i UI dowodówPASS. Poprzednie raporty/AIhashy/budżet38PLN i podpisana implementacjaAI niezmienione po restarcie panelu. Bez migracji, nowych źródeł, modelcalls i wdrożeniaVPS.
 
 Odbiór wykresów2026-11-12:106/106testów panelu, w tym8nowych przypadków geometrii/braków/precyzji, Node9/9, TypeScript/Vite i schematy/OpenAPIPASS. NiezależnyQA bez blokerów, dodatkowe próby wartości skrajnych/gap/immutabilityPASS. UI potwierdził rzeczywisteGOOGL, wybór punktu Enter, dokładną wartość, reset szczegółów po zmianie metryki i jawny brak danych przepływowych. Kontrola raportów/AIhashy i budżetu38PLN bez zmian; sygnaturaAI/history zgodna. Brak nowego przebieguPython — kodbackendu niezmieniony.
+
+Odbiór eksportu2026-11-12:1701PythonPASS/1SKIP w jednym pełnym przebiegu PostgreSQL,42testy eksportuPASS; panel106/106, Node9/9, build/Ruff/format/mypy87modułów/schematy/OpenAPI/pipcheckPASS. RzeczywisteGOOGL/AAPL: starszeAIv1, noweAIv2 i bezAI, JSON+HTML; powtórnyJSON identyczny, crossreportAI409. Panelpokazujelinki zexactUUID; standaloneHTMLAppleczytelny. Raporty/AIhashy/budżet38PLN/podpisanycoreAI niezmienione po restarcie panelu. Niezależny przegląd częściowy przed limitem podagentów; poprawkiźródeł/anchorów/pełnychobserwacjiHTML i końcowy przegląd wykonał koordynator. Bez migracji, nowych pobrań/modelcalls i wdrożeniaVPS.

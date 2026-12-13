@@ -5,6 +5,7 @@ from sqlalchemy import (
     CheckConstraint,
     Column,
     DateTime,
+    Float,
     ForeignKey,
     ForeignKeyConstraint,
     Index,
@@ -18,7 +19,7 @@ from sqlalchemy import (
 )
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 
-MIGRATION_HEAD = "0016_ai_history_context"
+MIGRATION_HEAD = "0017_market_assessments"
 metadata = MetaData()
 
 ai_budget_controls = Table(
@@ -717,4 +718,94 @@ sec_schedule_occurrences = Table(
         "(outcome='enqueued') = (run_id IS NOT NULL)", name="ck_sec_schedule_occurrence_task"
     ),
     CheckConstraint("dispatched_at >= scheduled_for", name="ck_sec_schedule_occurrence_time"),
+)
+
+
+market_snapshots = Table(
+    "market_snapshots",
+    metadata,
+    Column("snapshot_id", UUID(as_uuid=True), primary_key=True),
+    Column("provider_id", String(64), nullable=False),
+    Column("provider_symbol", String(32), nullable=False),
+    Column("retrieved_at", DateTime(timezone=True), nullable=False),
+    Column("series", JSONB, nullable=False),
+    Column("series_sha256", String(64), nullable=False),
+    Column(
+        "created_at",
+        DateTime(timezone=True),
+        nullable=False,
+        server_default=text("clock_timestamp()"),
+    ),
+    CheckConstraint("series_sha256 ~ '^[a-f0-9]{64}$'", name="ck_market_snapshot_sha"),
+    CheckConstraint("jsonb_typeof(series) = 'object'", name="ck_market_snapshot_series"),
+    Index("ix_market_snapshot_lookup", "provider_id", "provider_symbol", "retrieved_at"),
+)
+
+market_snapshot_bodies = Table(
+    "market_snapshot_bodies",
+    metadata,
+    Column(
+        "snapshot_id",
+        UUID(as_uuid=True),
+        ForeignKey("market_snapshots.snapshot_id"),
+        primary_key=True,
+    ),
+    Column("ordinal", Integer, primary_key=True),
+    Column("url", String(512), nullable=False),
+    Column("sha256", String(64), nullable=False),
+    Column("content", LargeBinary, nullable=False),
+    CheckConstraint("ordinal BETWEEN 0 AND 7", name="ck_market_body_ordinal"),
+    CheckConstraint("sha256 = encode(sha256(content), 'hex')", name="ck_market_body_sha"),
+)
+
+market_assessments = Table(
+    "market_assessments",
+    metadata,
+    Column("assessment_id", UUID(as_uuid=True), primary_key=True),
+    Column("display_symbol", String(32), nullable=False),
+    Column("provider_id", String(64), nullable=False),
+    Column(
+        "snapshot_id",
+        UUID(as_uuid=True),
+        ForeignKey("market_snapshots.snapshot_id"),
+        nullable=False,
+    ),
+    Column(
+        "benchmark_snapshot_id",
+        UUID(as_uuid=True),
+        ForeignKey("market_snapshots.snapshot_id"),
+        nullable=True,
+    ),
+    Column("stance", String(16), nullable=False),
+    Column("score", Float, nullable=False),
+    Column("checksum", String(64), nullable=False),
+    Column("payload", JSONB, nullable=False),
+    Column(
+        "created_at",
+        DateTime(timezone=True),
+        nullable=False,
+        server_default=text("clock_timestamp()"),
+    ),
+    CheckConstraint("stance IN ('pozytywna','neutralna','negatywna')", name="ck_market_stance"),
+    CheckConstraint("score BETWEEN -100 AND 100", name="ck_market_score"),
+    CheckConstraint("checksum ~ '^[a-f0-9]{64}$'", name="ck_market_checksum"),
+    CheckConstraint("payload->>'checksum' = checksum", name="ck_market_payload_checksum"),
+    Index("ix_market_assessment_symbol", "display_symbol", "created_at"),
+)
+
+market_watchlist = Table(
+    "market_watchlist",
+    metadata,
+    Column("display_symbol", String(32), primary_key=True),
+    Column("query", String(60), nullable=False),
+    Column("provider_choice", String(16), nullable=False),
+    Column(
+        "added_at",
+        DateTime(timezone=True),
+        nullable=False,
+        server_default=text("clock_timestamp()"),
+    ),
+    CheckConstraint(
+        "provider_choice IN ('auto','yahoo','tiingo','binance','nbp')", name="ck_watch_provider"
+    ),
 )
