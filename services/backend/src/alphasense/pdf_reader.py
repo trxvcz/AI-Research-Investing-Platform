@@ -10,6 +10,12 @@ import sysconfig
 from pathlib import Path
 from typing import Any
 
+# Hide the console window of the PDF worker on Windows; checked per platform for mypy.
+if sys.platform == "win32":
+    _NO_WINDOW = subprocess.CREATE_NO_WINDOW
+else:
+    _NO_WINDOW = 0
+
 MAX_RAW = 1048576
 MAX_PAGES = 100
 MAX_BLOCKS = 512
@@ -288,7 +294,7 @@ def read_pdf_blocks(raw: bytes) -> list[tuple[str, str]]:
             env=environment,
             check=False,
             close_fds=True,
-            creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0,
+            creationflags=_NO_WINDOW,
         )
     except subprocess.TimeoutExpired:
         # subprocess.run kills and reaps the child before raising TimeoutExpired.
